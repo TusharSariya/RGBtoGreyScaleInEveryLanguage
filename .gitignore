@@ -1,11 +1,13 @@
 # Binaries
 hello
 load_image
+grey
 
 # Generated output images
 output.png
 output_grey.png
 output_grey_luma.png
+output_cpp.jpg
 
 # Build artifacts
 *.o
