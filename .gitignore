@@ -1,0 +1,19 @@
+# Binaries
+hello
+load_image
+
+# Generated output images
+output.png
+output_grey.png
+output_grey_luma.png
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.out
+
+# Editor / OS
+.DS_Store
+*.swp
+*~
