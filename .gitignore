@@ -2,12 +2,14 @@
 hello
 load_image
 grey
+grey_cuda
 
 # Generated output images
 output.png
 output_grey.png
 output_grey_luma.png
 output_cpp.jpg
+output_cuda.png
 
 # Build artifacts
 *.o
