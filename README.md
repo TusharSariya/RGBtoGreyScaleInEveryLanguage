@@ -89,6 +89,10 @@ This weights green most heavily because human vision is most sensitive to green 
     └── README.md
 ```
 
+## Note
+
+Boilerplate code written by AI. Logic (mostly) written by me.
+
 ## Contributing
 
 Adding a new language? Create a directory, implement the greyscale conversion, include a README with build/run instructions, and open a PR.
