@@ -21,17 +21,18 @@
     } while (0)
 
 
-__global__ void greyscale(unsigned char *data, unsigned char *grey_img) {
+__global__ void greyscale(unsigned char *data, unsigned char *grey_img, int width) {
     int row = blockIdx.y * blockDim.y + threadIdx.y;
     int col = blockIdx.x * blockDim.x + threadIdx.x;
+    int idx = row*width+col;
 
     //row and col are the pixel specific pixel we want to change
-    unsigned char red = data[row*col*3];
-    unsigned char green = data[row*col*3+1];
-    unsigned char blue = data[row*col*3+2];
+    unsigned char red = data[idx*3];
+    unsigned char green = data[idx*3+1];
+    unsigned char blue = data[idx*3+2];
 
     //luma scale
-    grey_img[row*col] = (unsigned char)(0.299*red + 0.587*green + 0.114*blue);
+    grey_img[idx] = (unsigned char)(0.299*red + 0.587*green + 0.114*blue);
 
 }
 
@@ -75,7 +76,9 @@ int main(int argc, char **argv)
     //although each pixel has three values, each thread needs all three, 
     dim3 blocks((width + BLOCK_SIZE - 1) / BLOCK_SIZE, (height + BLOCK_SIZE - 1) / BLOCK_SIZE);
 
-    greyscale<<<blocks,threads>>>(data,grey);
+    greyscale<<<blocks,threads>>>(d_data,d_grey,width);
+
+    CUDA_CHECK(cudaMemcpy(grey, d_grey, bytes_grey, cudaMemcpyDeviceToHost));
 
     if (!stbi_write_png("output.png", width, height, 1, grey, 0)) {
         fprintf(stderr, "Failed to write PNG\n");
