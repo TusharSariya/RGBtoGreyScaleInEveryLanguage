@@ -19,6 +19,7 @@ To target a specific GPU (optional; use the arch that matches your card or an ol
 
 ```bash
 nvcc -O2 -arch=sm_50 -o grey_cuda greyscale.cu -lm
+/usr/local/cuda-12.4/bin/nvcc -O2 -arch=sm_86 -o main main.cu 
 ```
 
 **“CUDA driver version is insufficient for CUDA runtime version”:** Your driver is older than the toolkit you used to compile. Use a CUDA toolkit that matches your driver:
